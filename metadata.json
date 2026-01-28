@@ -1,0 +1,5 @@
+{
+  "name": "Project Dropout Predictor Showcase",
+  "description": "An interactive presentation replacing PowerPoint for an AI-based system that predicts student dropout using academic and psychological data.",
+  "requestFramePermissions": []
+}
