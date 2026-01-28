@@ -1,19 +1,9 @@
 
-import React, { useState, useCallback, useMemo } from 'react';
+import React, { useState, useCallback } from 'react';
 import { 
   ChevronRight, 
   ChevronLeft, 
-  Layout, 
-  Users, 
-  BrainCircuit, 
-  GraduationCap, 
-  AlertTriangle, 
-  CheckCircle,
-  Database,
-  ArrowRight,
-  ShieldCheck,
-  TrendingUp,
-  Activity
+  GraduationCap
 } from 'lucide-react';
 import { SlideId, StudentResponse, StudentProfile, RiskLevel } from './types';
 import { MOCK_STUDENTS } from './constants';
@@ -53,6 +43,7 @@ const App: React.FC = () => {
     setStudentResponses(response);
     
     // Simulate AI score calculation for the demo student "You"
+    // Lower raw scores in survey usually correlate to higher dropout risk in this model
     const score = (
       (5 - response.academicInterest) * 10 +
       (5 - response.familySupport) * 15 +
@@ -77,7 +68,7 @@ const App: React.FC = () => {
     };
 
     setActiveStudents(prev => [newStudent, ...prev]);
-    nextSlide(); // Move to AI Engine slide automatically
+    nextSlide(); // Move to AI Engine slide automatically to show the result
   }, []);
 
   const renderSlide = () => {
